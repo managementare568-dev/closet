@@ -12,7 +12,7 @@
 .image-register{border:1px solid var(--line);padding:14px;border-radius:5px;background:#141210;margin-bottom:20px}.image-register .upload-label{margin:0 0 10px;color:var(--gold);font-weight:600}.image-register .admin-preview{min-height:200px;margin-bottom:12px}.image-register .card-actions{justify-content:flex-end}.image-register .hint{margin:8px 0 0}.image-register input[type=file]{font-size:14px}
 .native-picker{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;overflow:hidden!important;pointer-events:none!important;padding:0!important;border:0!important}.image-pick{display:block;width:100%;font-size:16px;font-weight:700;padding:14px 16px;margin:10px 0;cursor:pointer;min-height:50px}.image-dropzone{border:2px dashed #8e7144;transition:border-color .15s,background .15s}.image-dropzone.drag-active{border-color:#e4bd73;background:#362b1b}.picker-hint{font-size:13px!important;line-height:1.7;color:var(--mute)}
 .dex-progress{max-width:100%;margin:0 0 16px;padding:17px 20px}.dex-progress-row{display:flex;justify-content:space-between;align-items:center;gap:16px}.dex-progress-row h2{margin:0;font-size:20px}.dex-progress-row span{font:600 23px Georgia,serif;color:var(--gold);white-space:nowrap}.dex-progress progress{width:100%;height:9px;display:block;appearance:none;border:none;border-radius:5px;background:#100e0b;overflow:hidden;margin-top:13px}.dex-progress progress::-webkit-progress-bar{background:#100e0b}.dex-progress progress::-webkit-progress-value{background:#bb9a65}.dex-progress progress::-moz-progress-bar{background:#bb9a65}.dex-progress .hint{margin:8px 0 0}.collection-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.dex-card{border:1px solid var(--line);background:linear-gradient(140deg,#211c16,#161411);padding:12px;border-radius:5px;display:flex;flex-direction:column;min-width:0}.dex-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 10px}.dex-code{font-size:14px;color:var(--gold)}.dex-state{font-size:12px;color:var(--mute)}.dex-found .dex-state{color:#dfc48f}.dex-found{border-color:#806741}.dex-picture,.dex-placeholder{aspect-ratio:4/5;display:grid;place-items:center;background:#100e0d;border:1px solid #4a3b2a;border-radius:4px;overflow:hidden}.dex-picture img{width:100%;height:100%;object-fit:contain;display:block;min-width:0;min-height:0}.dex-placeholder{background:radial-gradient(ellipse at center,#2b251c 0,#181511 65%);border-style:dashed}.dex-question{font:400 clamp(52px,6vw,92px) Georgia,serif;color:#69543a}.dex-unknown{background:#161411}.dex-locked-text,.dex-no-image{color:var(--mute);font-size:13px;text-align:center;line-height:1.6}.dex-info{margin:9px 0}.dex-category{font-size:13px;color:var(--mute);margin:2px 0}.dex-actions{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}.dex-actions button{flex:1;font-size:13px;padding:9px 8px;white-space:nowrap}.discovery-state{color:var(--gold);font-size:14px;margin:12px 0 0}.dex-locked-text{margin:12px 0 2px}@media(max-width:650px){.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dex-card{padding:8px}.dex-code,.dex-state{font-size:12px}.dex-actions button{padding:7px 4px;font-size:12px}.dex-progress-row h2{font-size:17px}}
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+</style></head>
 <body><header><div class="brand"><div class="monogram">AN</div><div><strong>ATELIER NOCTURNE</strong><small>創作衣装アトリエ</small></div></div><nav aria-label="ページ"><button class="nav active" data-page="draw">衣装抽選</button><button class="nav" data-page="collection">衣装図鑑 <span id="archiveCount">0</span></button><button class="nav" data-page="admin">管理者</button></nav></header>
 <div class="panel" style="max-width:1240px;margin:12px auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px"><span id="cloudStatus" role="status" class="hint">衣装データに接続中…</span><button id="cloudRefresh" type="button">更新</button></div><main><section id="draw" class="page"><div class="intro"><div class="ornament">✧</div><h1>運命の一着を仕立てる。</h1><p>創作キャラクターの衣装を組み合わせ、画像生成に使えるプロンプトを作成。</p></div>
 <div class="workspace"><aside class="settings panel"><h2>抽選設定</h2><label for="genderFilter">服の対象</label><select id="genderFilter"><option value="all">すべて</option><option value="unisex">男女共通</option><option value="male">男性服</option><option value="female">女性服</option><option value="unspecified">未分類</option></select><label for="typeFilter">衣装タイプ</label><select id="typeFilter"><option value="all">すべて</option><option value="pants">パンツ</option><option value="shorts">ショートパンツ</option><option value="skirt">スカート</option><option value="dress">ワンピース・ドレス</option><option value="jumpsuit">つなぎ・オールインワン</option><option value="kimono">着物・袴</option><option value="other">その他</option><option value="unspecified">未分類</option></select><p id="filterCount" class="hint"></p><label class="check-label"><input type="checkbox" id="imageOnly"> 画像登録済みの衣装だけ抽選</label><div class="actions"><button class="primary" id="roll">✧ 衣装を抽選</button></div><p class="hint">無料・回数制限なし。衣装は着想のためのランダム提案です。</p></aside>
@@ -21,7 +21,7 @@
 <section id="collection" class="page" hidden><div class="intro"><div class="ornament">✧</div><h1>衣装図鑑</h1><p>抽選で出た衣装が自動で記録されます。</p></div><div class="dex-progress panel"><div class="dex-progress-row"><h2>発見済みの衣装</h2><span id="dexCount">0 / 0</span></div><progress id="dexProgress" max="1" value="0" aria-label="衣装図鑑の発見数"></progress><p class="hint" id="dexRemaining">衣装を登録すると図鑑に枠が追加されます。</p></div><div class="collection-bar"><input id="search" placeholder="衣装名・作者名・分類で検索" aria-label="衣装検索"><label for="dexFilter">発見状況</label><select id="dexFilter"><option value="all">すべて</option><option value="found">発見済み</option><option value="unknown">未発見</option></select><label for="collectionGender">服の対象</label><select id="collectionGender"><option value="all">すべて</option><option value="unisex">男女共通</option><option value="male">男性服</option><option value="female">女性服</option><option value="unspecified">未分類</option></select><label for="collectionType">衣装タイプ</label><select id="collectionType"><option value="all">すべて</option><option value="pants">パンツ</option><option value="shorts">ショートパンツ</option><option value="skirt">スカート</option><option value="dress">ワンピース・ドレス</option><option value="jumpsuit">つなぎ・オールインワン</option><option value="kimono">着物・袴</option><option value="other">その他</option><option value="unspecified">未分類</option></select></div><div id="collectionGrid" class="collection-grid"></div></section>
 <section id="admin" class="page" hidden>
 <div class="intro"><div class="ornament">✧</div><h1>衣装管理室</h1><p>衣装は共有カタログに保存され、サイトの閲覧者が利用できます。公開してよい画像・プロンプトだけを登録してください。</p></div>
-<div id="adminGate" class="panel admin-gate"><h2 id="gateTitle">管理者ロック</h2><p class="hint" id="gateHint"></p><form id="pinForm"><label for="adminEmail">管理者メールアドレス</label><input id="adminEmail" type="email" autocomplete="username" required><label for="adminPin">パスワード</label><input id="adminPin" type="password" autocomplete="current-password" required><p id="pinError" role="alert" class="pin-error" hidden></p><p class="hint">Supabaseで許可された管理者アカウントのみ編集できます。</p><button type="button" class="primary" id="pinSubmit">ロックを解除</button></form></div>
+<div id="adminGate" class="panel admin-gate"><h2 id="gateTitle">管理者ロック</h2><p class="hint" id="gateHint"></p><form id="pinForm"><label for="adminEmail">管理者メールアドレス</label><input id="adminEmail" type="email" autocomplete="username" required><label for="adminPin">パスワード</label><input id="adminPin" type="password" autocomplete="current-password" required><p id="pinError" role="alert" class="pin-error" hidden></p><p class="hint">Supabaseで許可された管理者アカウントのみ編集できます。</p><button type="button" class="primary" id="pinSubmit">ログイン</button></form></div>
 <div id="adminPanel" hidden><div class="admin-bar"><div><h2>衣装画像の管理</h2><p id="imageCount" class="hint"></p></div><div class="card-actions"><button id="newOutfit" class="primary">＋ 衣装を追加</button><button id="classifyMissing" type="button">未分類を一括判定</button><button id="lockAdmin">ログアウト</button><button id="migrateLegacy" type="button" hidden>旧衣装を移行</button></div></div><div class="admin-layout"><div class="panel admin-list"><label for="adminSearch">衣装を検索</label><input id="adminSearch" placeholder="衣装名・作者名・分類"><div id="adminOutfits"></div></div><div class="panel admin-editor"><form id="newOutfitForm" hidden><h2>衣装の新規登録</h2><div class="image-register"><label class="upload-label">衣装画像</label><div id="newImagePreview" class="admin-preview image-dropzone" tabindex="0" aria-label="画像をドラッグ＆ドロップまたは貼り付け"><p>画像をここにドロップするか、下の「画像を選ぶ」を押してください。</p></div><button type="button" id="pickNewImage" class="primary image-pick">＋ 画像を選ぶ</button><input type="file" id="newOutfitImage" class="native-picker" accept="image/*" tabindex="-1" aria-label="衣装画像ファイル"><p class="hint picker-hint">ここに画像をドラッグ＆ドロップ、または画像をコピーして Ctrl＋V でも登録できます。</p><div class="card-actions"><button type="button" id="clearNewImage" disabled>画像を取り消す</button></div><p id="newImageStatus" class="hint" role="status">自動圧縮：最大1200px・約350KB以下を目安に縮小します。</p></div><label for="newOutfitAuthor">作者名（任意）</label><input id="newOutfitAuthor" maxlength="100" placeholder="作者名を入力"><label for="newOutfitGender">服の対象（任意）</label><select id="newOutfitGender"><option value="auto" id="autoGenderOption">自動判定</option><option value="unspecified">未分類</option><option value="unisex">男女共通</option><option value="male">男性服</option><option value="female">女性服</option></select><label for="newOutfitType">衣装タイプ（任意）</label><select id="newOutfitType"><option value="auto" id="autoTypeOption">自動判定</option><option value="unspecified">未分類</option><option value="pants">パンツ</option><option value="shorts">ショートパンツ</option><option value="skirt">スカート</option><option value="dress">ワンピース・ドレス</option><option value="jumpsuit">つなぎ・オールインワン</option><option value="kimono">着物・袴</option><option value="other">その他</option></select><p class="hint auto-classification" id="autoPrediction" aria-live="polite">衣装プロンプトから自動で分類します。選択欄で変更できます。</p><label for="newOutfitPrompt">衣装プロンプト（任意）</label><textarea id="newOutfitPrompt" rows="5" placeholder="英語の衣装プロンプトを貼り付け"></textarea><div class="import-tools"><label class="file-button" for="outfitPromptFile">衣装プロンプトTXTを読み込む</label><input id="outfitPromptFile" type="file" accept=".txt,text/plain" hidden></div><p class="hint">画像だけ、プロンプトだけでも登録できます。題名入力は不要です。</p><div class="card-actions"><button type="submit" id="registerOutfit" class="primary">衣装を登録</button><button type="button" id="cancelNewOutfit">キャンセル</button></div></form><div id="imageEditor"><div id="editCategory" class="eyebrow"></div><h2 id="editOutfitName"></h2><div class="author-edit"><label for="editOutfitAuthor">作者名（任意）</label><div class="author-input-row"><input id="editOutfitAuthor" maxlength="100" placeholder="作者名を入力"><button id="saveAuthor" type="button">作者名を保存</button></div></div><div class="category-editor"><label for="editOutfitGender">服の対象</label><select id="editOutfitGender"><option value="unspecified">未分類</option><option value="unisex">男女共通</option><option value="male">男性服</option><option value="female">女性服</option></select><label for="editOutfitType">衣装タイプ</label><select id="editOutfitType"><option value="unspecified">未分類</option><option value="pants">パンツ</option><option value="shorts">ショートパンツ</option><option value="skirt">スカート</option><option value="dress">ワンピース・ドレス</option><option value="jumpsuit">つなぎ・オールインワン</option><option value="kimono">着物・袴</option><option value="other">その他</option></select><div class="card-actions"><button type="button" id="autoClassifyEdit">自動判定し直す</button><button type="button" id="saveCategory" class="primary">分類を保存</button></div><p id="editAutoHint" class="hint" hidden></p></div><div id="adminPreview" class="admin-preview image-dropzone" tabindex="0" aria-label="画像をドラッグ＆ドロップまたは貼り付け"></div><button type="button" id="pickEditImage" class="primary image-pick">＋ 画像を選ぶ・差し替える</button><input type="file" id="uploadImage" class="native-picker" accept="image/*" tabindex="-1" aria-label="差し替え画像ファイル"><p class="hint picker-hint">ドラッグ＆ドロップ、または Ctrl＋V で画像を貼り付けることもできます。</p><p id="editImageStatus" class="hint">最大1200px・約350KB以下を目安に自動圧縮。登録済みなら差し替えになります。</p><div class="card-actions"><button id="saveImage" class="primary" disabled>画像を保存</button><button id="deleteImage" disabled>登録画像を削除</button></div><p class="hint">画像を保存した衣装を抽選すると、結果と図鑑に表示されます。</p></div></div></div></div></section></main>
 <footer><span>ATELIER NOCTURNE</span><span>衣装・画像は共有保存／図鑑の発見記録・持ち込みプロンプトは端末ごとに保存。</span></footer><div id="toast" role="status" aria-live="polite"></div><script>
 const outfits=[];
@@ -34,10 +34,66 @@ const $=id=>document.getElementById(id);
 const genders={"unisex": "男女共通", "male": "男性服", "female": "女性服", "unspecified": "未分類"}, types={"pants": "パンツ", "shorts": "ショートパンツ", "skirt": "スカート", "dress": "ワンピース・ドレス", "jumpsuit": "つなぎ・オールインワン", "kimono": "着物・袴", "other": "その他", "unspecified": "未分類"};
 const defaults={genderFilter:'all',typeFilter:'all',imageOnly:false,outfit:null,discoveredIds:null,archive:[],customOutfits:[],importPrompt:''};
 const PROJECT_URL='https://kyovjkcjabmuekbdwmrx.supabase.co';
-const PUBLIC_KEY='REPLACE_WITH_SB_PUBLISHABLE_KEY';
+const PUBLIC_KEY='sb_publishable_Pq1AeIosPjDKy3_5fusPKA_bqe7RqcM';
 const CLOUD_STATE='atelier-nocturne-cloud-v1';
 const TABLE='atelier_outfits';
-const client=window.supabase&&PUBLIC_KEY.startsWith('sb_publishable_')?window.supabase.createClient(PROJECT_URL,PUBLIC_KEY):null;
+function createDirectClient(base,key){
+ const sessionKey='atelier-admin-session-v2';
+ let session=null,renewing=null;
+ try{session=JSON.parse(sessionStorage.getItem(sessionKey)||'null')}catch{}
+ function store(value){session=value;try{if(value)sessionStorage.setItem(sessionKey,JSON.stringify(value));else sessionStorage.removeItem(sessionKey)}catch{}}
+ function saveAuth(data){if(!data?.access_token||!data?.user?.id)throw Error('ログイン応答が不正です');const value={...data,expires_at:data.expires_at||Math.floor(Date.now()/1000)+(data.expires_in||3600)};store(value);return value}
+ async function request(path,method='GET',body,token,extra={}){
+  const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),20000);
+  try{
+   const headers={apikey:key,...extra};if(token)headers.Authorization='Bearer '+token;if(body!==undefined)headers['Content-Type']='application/json';
+   const response=await fetch(base+path,{method,headers,body:body===undefined?undefined:JSON.stringify(body),signal:controller.signal,cache:'no-store'});
+   const raw=await response.text();let data=null;try{data=raw?JSON.parse(raw):null}catch{data=null}
+   if(!response.ok){const error=Error(data?.msg||data?.message||data?.error_description||data?.error||'HTTP '+response.status);error.status=response.status;throw error}
+   return data;
+  }catch(e){if(e.name==='AbortError')throw Error('接続がタイムアウトしました。通信を確認して再試行してください。');if(e instanceof TypeError)throw Error('Supabaseに接続できません。ネットワーク・プロジェクトURLを確認してください。');throw e}
+  finally{clearTimeout(timer)}
+ }
+ async function validSession(){
+  if(!session)return null;
+  if(session.expires_at>Date.now()/1000+60)return session;
+  if(renewing)return renewing;
+  renewing=(async()=>{try{return saveAuth(await request('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:session.refresh_token}))}catch(e){store(null);throw e}finally{renewing=null}})();
+  return renewing
+ }
+ const auth={
+  async signInWithPassword(credentials){try{const value=saveAuth(await request('/auth/v1/token?grant_type=password','POST',credentials));return {data:{session:value,user:value.user},error:null}}catch(error){return {data:{session:null},error}}},
+  async getSession(){try{return {data:{session:await validSession()},error:null}}catch(error){return {data:{session:null},error}}},
+  async signOut(){const old=session;store(null);if(old?.access_token){try{await request('/auth/v1/logout?scope=local','POST',undefined,old.access_token)}catch{}}return {error:null}}
+ };
+ function from(table){
+  const query=new URLSearchParams();let method='GET',body,representation=false,prefer=[],shape='array';
+  const api={
+   select(columns='*'){query.set('select',columns);if(method!=='GET')representation=true;return api},
+   order(column){query.set('order',column+'.asc');return api},
+   range(start,end){query.set('offset',String(start));query.set('limit',String(end-start+1));return api},
+   eq(column,value){query.set(column,'eq.'+String(value));return api},
+   insert(value){method='POST';body=value;return api},
+   update(value){method='PATCH';body=value;return api},
+   upsert(value,options={}){method='POST';body=value;if(options.onConflict)query.set('on_conflict',options.onConflict);prefer.push('resolution='+(options.ignoreDuplicates?'ignore-duplicates':'merge-duplicates'));return api},
+   single(){shape='single';return api},
+   maybeSingle(){shape='maybe';return api},
+   then(resolve,reject){return run().then(resolve,reject)}
+  };
+  async function run(){try{
+   let current=null;try{current=await validSession()}catch(e){if(method!=='GET'||table==='atelier_admins')throw e}
+   if((method!=='GET'||table==='atelier_admins')&&!current)throw Error('ログインが必要です');
+   const headers={};if(method!=='GET')headers.Prefer=[...prefer,representation?'return=representation':'return=minimal'].join(',');
+   const data=await request('/rest/v1/'+encodeURIComponent(table)+'?'+query.toString(),method,body,current?.access_token,headers);
+   if(shape!=='array'){if(!Array.isArray(data)||data.length>1||(shape==='single'&&data.length!==1))throw Error('データの取得件数が正しくありません。');return {data:data[0]||null,error:null}}
+   return {data:data??[],error:null}
+  }catch(error){return {data:null,error}}}
+  return api
+ }
+ return {auth,from}
+}
+
+const client=createDirectClient(PROJECT_URL,PUBLIC_KEY);
 function readLocal(key){try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{return {}}}
 const legacy=readLocal('atelier-nocturne-v1');
 const legacyOutfits=Array.isArray(legacy.customOutfits)?legacy.customOutfits:[];
@@ -185,7 +241,7 @@ async function refreshCatalog(){
   outfits.length=0;Object.keys(imageCache).forEach(id=>delete imageCache[id]);rows.forEach(installRow);
   cloudReady=true;lastRefresh=Date.now();setCloudStatus('共有カタログ接続済み ／ '+outfits.length+' 件');
   render();renderCollection();if(adminUnlocked)renderAdminList();return true;
- }catch(e){setCloudStatus('接続できません。設定・通信をご確認ください。');console.error(e.message);return false}
+ }catch(e){setCloudStatus('接続エラー：'+e.message);console.error(e.message);return false}
  finally{$('cloudRefresh').disabled=false;refreshing=null}
  })();return refreshing;
 }
@@ -203,7 +259,7 @@ async function writeImage(id,value){await writeRow(id,{image:value||null})}
 
 function showOutfitImage(item,target){target.replaceChildren();const first=item.sources[0],same=item.sources.every(n=>n===first);const image=imageCache[first];if(!image){target.hidden=true;return}target.hidden=false;const img=el('img');img.src=image;img.alt=(getOutfit(first)?.name||item.name)+'の登録画像';img.loading='lazy';target.append(img);if(!same)target.append(el('p','hint','トップスの参考画像（組み合わせた衣装全体とは異なります）'))}
 function renderResultImage(item){showOutfitImage(item,$('resultImage'))}
-function renderAdmin(){ $('adminGate').hidden=adminUnlocked;$('adminPanel').hidden=!adminUnlocked;if(!adminUnlocked){$('gateTitle').textContent='管理者ログイン';$('gateHint').textContent=client?'管理者アカウントでログインしてください。':'公開用APIキーの設定が必要です。';$('pinSubmit').disabled=!client;return} $('migrateLegacy').hidden=!legacyOutfits.length;$('migrateLegacy').textContent='旧PCの衣装を移行（'+legacyOutfits.length+'件）';renderAdminList();renderEditor()}
+function renderAdmin(){ $('adminGate').hidden=adminUnlocked;$('adminPanel').hidden=!adminUnlocked;if(!adminUnlocked){$('gateTitle').textContent='管理者ログイン';$('gateHint').textContent=client?'管理者アカウントでログインしてください。':'公開用APIキーの設定が必要です。';$('pinSubmit').disabled=authenticating;return} $('migrateLegacy').hidden=!legacyOutfits.length;$('migrateLegacy').textContent='旧PCの衣装を移行（'+legacyOutfits.length+'件）';renderAdminList();renderEditor()}
 let authenticating=false;
 async function checkAdmin(session){
  if(!client||!session)return false;
@@ -211,13 +267,15 @@ async function checkAdmin(session){
  return !error&&!!data;
 }
 async function unlockAdmin(){
- if(!client||authenticating)return;authenticating=true;const error=$('pinError');error.hidden=true;$('pinSubmit').disabled=true;
+ if(authenticating)return;const error=$('pinError');error.hidden=true;if(!$('pinForm').reportValidity())return;authenticating=true;$('pinSubmit').disabled=true;$('pinSubmit').textContent='接続中…';
  try{
  const {data,error:authError}=await client.auth.signInWithPassword({email:$('adminEmail').value.trim(),password:$('adminPin').value});
- if(authError||!await checkAdmin(data.session)){await client.auth.signOut();throw Error('管理者アカウントでログインできません。登録情報・管理者権限をご確認ください。')}
+ if(authError)throw authError;
+ const membership=await client.from('atelier_admins').select('user_id').eq('user_id',data.session.user.id).maybeSingle();
+ if(membership.error||!membership.data){await client.auth.signOut();throw Error(membership.error?'管理者確認に失敗：'+membership.error.message:'ログインは成功しましたが、SQLで管理者権限が登録されていません。')}
  adminUnlocked=true;$('adminPin').value='';await refreshCatalog();renderAdmin();toast('管理室を開きました')
  }catch(e){error.textContent=e.message||'ログインできませんでした';error.hidden=false}
- finally{authenticating=false;$('pinSubmit').disabled=!client}
+ finally{authenticating=false;$('pinSubmit').disabled=false;$('pinSubmit').textContent='ログイン'}
 }
 $('pinSubmit').onclick=unlockAdmin;
 $('pinForm').onsubmit=e=>{e.preventDefault();unlockAdmin()};
